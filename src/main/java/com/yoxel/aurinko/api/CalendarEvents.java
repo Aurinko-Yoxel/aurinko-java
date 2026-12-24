@@ -9,6 +9,7 @@ import com.yoxel.aurinko.apis.SyncSupport;
 import com.yoxel.aurinko.bean.AurEvent;
 import com.yoxel.aurinko.bean.AurEventSaveResult;
 import com.yoxel.aurinko.bean.AurEventsPage;
+import com.yoxel.aurinko.bean.AurMeeting;
 import com.yoxel.aurinko.bean.AurSeriesInfo;
 import com.yoxel.aurinko.bean.sub.MeetingResponse;
 import com.yoxel.aurinko.http.HttpImpl;
@@ -84,6 +85,14 @@ public class CalendarEvents
 
     public CalendarSeriesOccurrences occurrences(String masterId) {
         return new CalendarSeriesOccurrences(calendarId, masterId, httpImpl);
+    }
+
+    /**
+     * Retrieves the online meeting of an event
+     */
+    public AurMeeting meeting(String eventId) throws IOException {
+        return httpGet(entityPath() + "/" + normalizeId(eventId) + "/meeting")
+                .parseAs(AurMeeting.class);
     }
 
     public void updateMeetingResponse(String eventId, MeetingResponse response) throws IOException {

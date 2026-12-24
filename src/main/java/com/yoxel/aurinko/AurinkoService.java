@@ -49,6 +49,7 @@ public class AurinkoService implements AutoCloseable {
   public final Users users;
   public final User user;
   public final Calendars calendars;
+  public final Meetings meetings;
   public final TaskLists taskLists;
   public final Emails emails;
   public final Contacts contacts;
@@ -67,6 +68,7 @@ public class AurinkoService implements AutoCloseable {
     this.users = new Users(httpImpl);
     this.user = new User(httpImpl);
     this.calendars = new Calendars(httpImpl);
+    this.meetings = new Meetings(httpImpl);
     this.taskLists = new TaskLists(httpImpl);
     this.emails = new Emails(httpImpl);
     this.contacts = new Contacts(httpImpl);

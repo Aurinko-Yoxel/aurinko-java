@@ -4,8 +4,11 @@ import com.yoxel.aurinko.apis.ListSupport_TokenBased;
 import com.yoxel.aurinko.apis.ReadSupport;
 import com.yoxel.aurinko.bean.AurEvent;
 import com.yoxel.aurinko.bean.AurEventsPage;
+import com.yoxel.aurinko.bean.AurMeeting;
 import com.yoxel.aurinko.http.HttpApiSupport;
 import com.yoxel.aurinko.http.HttpImpl;
+
+import java.io.IOException;
 
 /**
  * Occurrences API: /calendars/:calendarId/events/:masterId/occurrences
@@ -36,5 +39,13 @@ public class CalendarSeriesOccurrences extends HttpApiSupport
     @Override
     public String entityPath() {
         return "/calendars/" + calendarId + "/events/" + masterId + "/occurrences";
+    }
+
+    /**
+     * Retrieves the online meeting of an occurrence by its original start
+     */
+    public AurMeeting meeting(String originalStart) throws IOException {
+        return httpGet(entityPath() + "/" + normalizeId(originalStart) + "/meeting")
+                .parseAs(AurMeeting.class);
     }
 }
